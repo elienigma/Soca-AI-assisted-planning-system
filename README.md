@@ -144,10 +144,11 @@ At the dashboard sign-in screen, select **Lead** or **Planner** and enter the co
 
 To follow along live, use a fresh Practice 1 simulator in manual mode.
 
-1. Open **Overview** to check the day, then select **Replanning → Generate Revised Plan** to establish the baseline.
+1. Sign in as **Lead**. Open **Overview** to check the day, then select **Replanning → Generate Revised Plan** to establish the baseline.
 2. Leave **Machines** open. In a second terminal in the project directory, run `python evals/evaluate_disruption.py`. This practice exercise generates a baseline, takes a scheduled station offline for two days and writes an evaluation result. Watch that station change from **UP** to **DOWN** without reloading the page.
 3. Open **Replanning**. Check the new draft ID and the `event_injected` trigger. Compare runs and scheduled units in **Before**, **After** and **Change**. Open **Production** to see which stations now carry the work.
-4. Review the decision explanation and risks, then open **Approval**. Verify the draft ID, sign in as Lead and give a reason. The video predates role sign-in and demonstrates **Reject** while awaiting maintenance confirmation. Confirm the decision and open the audit history to see the recorded reason.
+4. Review the decision explanation and risks. In **Production**, verify that the affected station has no scheduled work. Open **Approval**, check the draft ID, enter your reason and select **Approve & Commit**. Confirm the decision and look for `plan_committed` against that draft ID in the audit history.
+5. Sign out and sign back in as **Planner**. Open **Approval → View Audit History** to read the same decision and reason. The new day's draft is visible with read-only access.
 
 The [dashboard design notes](docs/architecture.md#planner-dashboard-design) explain what each view contributes to this decision.
 
