@@ -1,8 +1,12 @@
+import os
 import json
 import time
 from pathlib import Path
 
 import requests
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
 
 BASE_URL = "http://127.0.0.1:8100"
@@ -224,6 +228,7 @@ def run_evaluation():
         try:
             response = requests.post(
                 f"{BASE_URL}/api/ai/interpret",
+                headers={"X-Approval-Key": os.getenv("PLANNER_APPROVAL_KEY", "")},
                 json={"message": case["message"]},
                 timeout=TIMEOUT,
             )

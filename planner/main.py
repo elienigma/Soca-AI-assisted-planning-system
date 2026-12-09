@@ -1,7 +1,8 @@
 
 import os
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
+from planner.security.auth import authorize, router as auth_router
 from pydantic import BaseModel, Field
 from requests.exceptions import RequestException
 
@@ -26,6 +27,9 @@ app = FastAPI(
     title="Soca AI Production Planner",
     version="0.1.0",
 )
+
+app.middleware("http")(authorize)
+app.include_router(auth_router)
 
 factory = FactoryClient()
 
@@ -251,7 +255,7 @@ def replan_history():
 
 from pathlib import Path
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
 
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
@@ -265,19 +269,19 @@ app.mount(
 
 
 @app.get("/dashboard")
-def dashboard():
-    return FileResponse(
-        STATIC_DIR / "index.html"
-    )
+def dashboard(request: Request):
+    role = request.state.role
+    if not role:
+        return RedirectResponse("/login", status_code=303)
+    template = (STATIC_DIR.parent / "dashboard.html").read_text(encoding="utf-8")
+    return HTMLResponse(template.replace("{{role}}", role))
 
 # ==========================================
 # HUMAN APPROVAL AND SECURITY
 # ==========================================
 
 from typing import Literal
-from fastapi import Depends
 
-from planner.security.auth import require_approval_key
 from planner.security.audit import read_audit
 from planner.security.approval import decide_plan
 
@@ -304,9 +308,6 @@ class ApprovalRequest(BaseModel):
 @app.post("/api/plan/decision")
 def plan_decision(
     request: ApprovalRequest,
-    authorised: bool = Depends(
-        require_approval_key
-    ),
 ):
     try:
         return decide_plan(
@@ -324,11 +325,7 @@ def plan_decision(
 
 
 @app.get("/api/audit")
-def audit_history(
-    authorised: bool = Depends(
-        require_approval_key
-    ),
-):
+def audit_history():
     return read_audit()
 
 # ==========================================

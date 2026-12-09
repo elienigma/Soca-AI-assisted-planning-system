@@ -1,8 +1,12 @@
+import os
 import json
 import time
 from pathlib import Path
 
 import requests
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
 
 FACTORY_URL = "http://127.0.0.1:8090"
@@ -18,6 +22,7 @@ def get_json(url):
 
     response = requests.get(
         url,
+        headers={"X-Approval-Key": os.getenv("PLANNER_APPROVAL_KEY", "")} if url.startswith(PLANNER_URL + "/") else {},
         timeout=TIMEOUT,
     )
 
@@ -30,6 +35,7 @@ def post_json(url, payload=None):
 
     response = requests.post(
         url,
+        headers={"X-Approval-Key": os.getenv("PLANNER_APPROVAL_KEY", "")} if url.startswith(PLANNER_URL + "/") else {},
         json=payload,
         timeout=TIMEOUT,
     )
@@ -54,6 +60,7 @@ def wait_for_replan(event_id):
 
         response = requests.get(
             f"{PLANNER_URL}/api/replan/latest",
+            headers={"X-Approval-Key": os.getenv("PLANNER_APPROVAL_KEY", "")},
             timeout=5,
         )
 

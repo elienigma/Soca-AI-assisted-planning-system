@@ -108,7 +108,7 @@ Operators may also request a manual replan through the dashboard.
 
 Review the latest production draft and its validation results.
 
-Enter the configured approval credential in the dashboard approval section.
+Sign in as Lead to make a decision. Planner sessions can review the draft and audit history.
 
 Select approval or rejection as appropriate.
 
@@ -136,7 +136,7 @@ Run this demonstration only in a controlled simulator environment.
 
 ## 8. Reviewing Audit Records
 
-Open the Approval section and provide the approval credential when required.
+Sign in, open Approval, and select View Audit History.
 
 Review recorded approval and rejection decisions.
 

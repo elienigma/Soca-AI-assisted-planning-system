@@ -1,6 +1,9 @@
 import os
 import pytest
 import requests
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
 PLANNER_URL = os.getenv(
@@ -19,6 +22,7 @@ TIMEOUT = 20
 def get_json(path, base_url=PLANNER_URL):
     response = requests.get(
         f"{base_url}{path}",
+        headers={"X-Approval-Key": os.getenv("PLANNER_APPROVAL_KEY", "")} if base_url == PLANNER_URL else {},
         timeout=TIMEOUT
     )
 
@@ -225,7 +229,7 @@ def test_audit_requires_authentication():
         timeout=TIMEOUT
     )
 
-    assert response.status_code == 403
+    assert response.status_code == 401
 
 
 def test_audit_rejects_invalid_key():
@@ -237,7 +241,7 @@ def test_audit_rejects_invalid_key():
         timeout=TIMEOUT
     )
 
-    assert response.status_code == 403
+    assert response.status_code == 401
 
 
 def test_approval_rejects_unauthorised_request():
@@ -257,12 +261,13 @@ def test_approval_rejects_unauthorised_request():
         timeout=TIMEOUT
     )
 
-    assert response.status_code == 403
+    assert response.status_code == 401
 
 
 def test_empty_ai_message_rejected():
     response = requests.post(
         f"{PLANNER_URL}/api/ai/interpret",
+        headers={"X-Approval-Key": os.getenv("PLANNER_APPROVAL_KEY", "")},
         json={"message": ""},
         timeout=TIMEOUT
     )
@@ -273,6 +278,7 @@ def test_empty_ai_message_rejected():
 def test_oversized_ai_message_rejected():
     response = requests.post(
         f"{PLANNER_URL}/api/ai/interpret",
+        headers={"X-Approval-Key": os.getenv("PLANNER_APPROVAL_KEY", "")},
         json={"message": "A" * 4001},
         timeout=TIMEOUT
     )
@@ -291,7 +297,8 @@ def test_dashboard_available():
     )
 
     assert response.status_code == 200
-    assert "SOCA AI" in response.text
+    assert response.url.endswith("/login")
+    assert "Sign in" in response.text
 
 
 @pytest.mark.parametrize(

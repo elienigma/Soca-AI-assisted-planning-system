@@ -7,8 +7,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-BASE_URL = "http://127.0.0.1:8100"
-FACTORY_URL = "http://127.0.0.1:8090"
+BASE_URL = os.getenv("TEST_PLANNER_URL", "http://127.0.0.1:8100")
+FACTORY_URL = os.getenv("TEST_FACTORY_URL", "http://127.0.0.1:8090")
 
 APPROVAL_KEY = os.getenv("PLANNER_APPROVAL_KEY", "")
 
@@ -16,7 +16,7 @@ TIMEOUT = 20
 
 
 def get_json(url):
-    response = requests.get(url, timeout=TIMEOUT)
+    response = requests.get(url, headers={"X-Approval-Key": APPROVAL_KEY} if url.startswith(BASE_URL + "/") else {}, timeout=TIMEOUT)
     response.raise_for_status()
     return response.json()
 
@@ -52,7 +52,7 @@ def test_missing_approval_key():
         timeout=TIMEOUT,
     )
 
-    assert response.status_code == 403
+    assert response.status_code == 401
 
 
 def test_invalid_approval_key():
@@ -66,7 +66,7 @@ def test_invalid_approval_key():
         timeout=TIMEOUT,
     )
 
-    assert response.status_code == 403
+    assert response.status_code == 401
 
 
 def test_authorized_audit_access():
@@ -182,7 +182,7 @@ def test_unauthorized_request_does_not_modify_factory():
 
     after = get_factory_state()
 
-    assert response.status_code == 403
+    assert response.status_code == 401
     assert before == after
 
 
@@ -192,6 +192,7 @@ def test_preview_does_not_modify_factory():
 
     response = requests.get(
         f"{BASE_URL}/api/plan/preview",
+        headers={"X-Approval-Key": APPROVAL_KEY},
         timeout=TIMEOUT,
     )
 
@@ -220,6 +221,7 @@ def test_credentials_not_exposed(endpoint):
 
     response = requests.get(
         f"{BASE_URL}{endpoint}",
+        headers={"X-Approval-Key": APPROVAL_KEY},
         timeout=TIMEOUT,
     )
 

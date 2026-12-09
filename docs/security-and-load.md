@@ -29,7 +29,7 @@ The application uses constant-time credential comparison to reduce timing-based 
 
 Unauthorized requests are rejected with HTTP 403 responses.
 
-The current implementation uses a shared approval credential rather than individual user accounts or role-based access control.
+The dashboard uses shared Lead and Planner logins. The server restricts changes to Lead sessions or clients holding the Lead API credential.
 
 ## 4. Production Execution Protection
 

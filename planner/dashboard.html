@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="/static/style.css">
 </head>
 
-<body>
+<body data-role="{{role}}">
 
 <!-- ==========================================
      HEADER
@@ -23,6 +23,7 @@
         <p>Production Intelligence System</p>
     </div>
 
+    <div class="account-controls"><span>Signed in as {{role}}</span><form method="post" action="/logout"><button>Sign out</button></form></div>
     <span id="connection">Connecting...</span>
 </header>
 
@@ -369,7 +370,7 @@
 
         <h2>AI Operations Assistant</h2>
 
-        <p id="ai-provider" class="muted"></p>
+        <div class="lead-only">
 
         <h3>Manual Message Interpretation</h3>
 
@@ -396,6 +397,7 @@
         <pre id="ai-result">Awaiting operational message.</pre>
 
 
+        </div>
         <!-- FACTORY MESSAGE INBOX -->
 
         <h3>Factory Message Inbox</h3>
@@ -445,7 +447,7 @@
 
             <button
                 type="button"
-                id="replan-button"
+                id="replan-button" class="lead-only"
             >
                 Generate Revised Plan
             </button>
@@ -572,21 +574,7 @@
         </p>
 
 
-        <!-- APPROVAL AUTHENTICATION -->
-
-        <label for="approval-key">
-            Approval Key
-        </label>
-
-        <input
-            type="password"
-            id="approval-key"
-            placeholder="Enter authorised approval key"
-            autocomplete="off"
-        >
-
-
-        <!-- HUMAN DECISION REASON -->
+        <div class="lead-only">
 
         <label for="decision-reason">
             Decision Reason
@@ -599,6 +587,7 @@
         ></textarea>
 
 
+        </div>
         <!-- APPROVAL ACTIONS -->
 
         <div class="approval-actions">
@@ -606,7 +595,7 @@
             <button
                 type="button"
                 id="approve-button"
-                class="approve-button"
+                class="approve-button lead-only"
                 disabled
             >
                 Approve &amp; Commit
@@ -615,7 +604,7 @@
             <button
                 type="button"
                 id="reject-button"
-                class="reject-button"
+                class="reject-button lead-only"
                 disabled
             >
                 Reject Draft
@@ -633,7 +622,7 @@
 
         <!-- APPROVAL RESULT -->
 
-        <pre id="approval-result">Awaiting human decision.</pre>
+        <pre class="lead-only" id="approval-result">Awaiting human decision.</pre>
 
 
         <!-- PERSISTENT AUDIT HISTORY -->

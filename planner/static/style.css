@@ -935,3 +935,11 @@ footer {
         padding: 6px 8px;
     }
 }
+.login-page { display: grid; min-height: 100vh; place-items: center; }
+.login-card { width: min(92vw, 25rem); margin: 0; padding: 2rem; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
+.login-card form { display: grid; gap: .65rem; }
+.login-card select, .login-card input { padding: .75rem; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; }
+#login-error { color: var(--red); }
+#login-error:empty { display: none; }
+.account-controls { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+body[data-role="planner"] .lead-only { display: none; }

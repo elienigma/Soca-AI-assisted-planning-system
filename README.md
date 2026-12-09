@@ -110,10 +110,11 @@ OPENAI_MODEL=gpt-4.1-mini
 AI_TIMEOUT_SECONDS=15
 AI_MAX_RETRIES=1
 PLANNER_APPROVAL_KEY=
+PLANNER_VIEWER_PASSWORD=
 PLANNER_AUDIT_PATH=results/audit.jsonl
 ```
 
-Insert the generated approval key into `PLANNER_APPROVAL_KEY`.
+Set `PLANNER_APPROVAL_KEY` to the Lead password. Generate a second, different password for `PLANNER_VIEWER_PASSWORD` and share it with read-only Planners. Keep your existing Lead key when upgrading.
 
 For live AI operation, change `LLM_PROVIDER` to `openai` and provide a valid OpenAI API key.
 
@@ -135,6 +136,8 @@ Access the dashboard:
 
 http://localhost:8100/dashboard
 
+At the dashboard sign-in screen, select **Lead** or **Planner** and enter the corresponding password. Lead can interpret messages, generate drafts and approve or reject them. Planner can read the same live views and audit history. Use a private browser window to test the second role independently. Select **Sign out** to end a session.
+
 ### Planner demo
 
 [Watch the captioned Soca AI walkthrough (MP4)](docs/soca-ai-demo.mp4). Open the file in a video player if your repository viewer offers a download.
@@ -144,7 +147,7 @@ To follow along live, use a fresh Practice 1 simulator in manual mode.
 1. Open **Overview** to check the day, then select **Replanning → Generate Revised Plan** to establish the baseline.
 2. Leave **Machines** open. In a second terminal in the project directory, run `python evals/evaluate_disruption.py`. This practice exercise generates a baseline, takes a scheduled station offline for two days and writes an evaluation result. Watch that station change from **UP** to **DOWN** without reloading the page.
 3. Open **Replanning**. Check the new draft ID and the `event_injected` trigger. Compare runs and scheduled units in **Before**, **After** and **Change**. Open **Production** to see which stations now carry the work.
-4. Review the decision explanation and risks, then open **Approval**. Verify the draft ID, enter the configured approval key and give a reason. The video demonstrates **Reject** while awaiting maintenance confirmation. Confirm the decision and open the audit history to see the recorded reason.
+4. Review the decision explanation and risks, then open **Approval**. Verify the draft ID, sign in as Lead and give a reason. The video predates role sign-in and demonstrates **Reject** while awaiting maintenance confirmation. Confirm the decision and open the audit history to see the recorded reason.
 
 The [dashboard design notes](docs/architecture.md#planner-dashboard-design) explain what each view contributes to this decision.
 
@@ -332,7 +335,7 @@ Soca AI implements:
 - Persistent approval audit records.
 - Localhost-bound Docker service ports.
 
-The prototype uses a shared approval credential rather than a complete enterprise identity and role-based access control system. The simulator's direct API must remain restricted to a trusted environment.
+The dashboard uses shared Lead and Planner logins. The server restricts changes to Lead sessions or clients holding the Lead API credential. The simulator's direct API must remain restricted to a trusted environment.
 
 ## 16. Known Limitations
 

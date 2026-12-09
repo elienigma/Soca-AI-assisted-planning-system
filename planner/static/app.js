@@ -38,6 +38,7 @@ async function api(path, options = {}) {
         signal: AbortSignal.timeout(45000)
     });
 
+    if (response.status === 401) location.replace("/login");
     const result = await response.json();
 
     if (!response.ok) {
@@ -413,13 +414,11 @@ async function refreshDashboard() {
         const [
             briefing,
             report,
-            realtime,
-            ai
+            realtime
         ] = await Promise.all([
             api("/api/briefing"),
             api("/api/report"),
-            api("/api/realtime/status"),
-            api("/api/ai/status")
+            api("/api/realtime/status")
         ]);
 
         if (
@@ -466,11 +465,6 @@ async function refreshDashboard() {
             ` | Queue: ${realtime.queued_events}`
         );
 
-        setText(
-            "ai-provider",
-            `Provider: ${ai.provider} | ` +
-            `Model: ${ai.model}`
-        );
 
         renderLogs(
             "inbox",
@@ -1231,30 +1225,9 @@ $("replan-button").addEventListener(
 // PERSISTENT AUDIT HISTORY
 // ==========================================
 
-async function loadAuditHistory(
-    suppliedKey = null
-) {
-    const key = suppliedKey ||
-        $("approval-key").value.trim();
-
-    if (!key) {
-        setText(
-            "audit-history",
-            "Enter your approval key first."
-        );
-
-        return;
-    }
-
+async function loadAuditHistory() {
     try {
-        const result = await api(
-            "/api/audit",
-            {
-                headers: {
-                    "X-Approval-Key": key
-                }
-            }
-        );
+        const result = await api("/api/audit");
 
         if (!result.length) {
             setText(
@@ -1297,8 +1270,6 @@ async function submitDecision(decision) {
 
     const draft = currentApprovalDraft;
 
-    const key =
-        $("approval-key").value.trim();
 
     const reason =
         $("decision-reason").value.trim();
@@ -1329,14 +1300,6 @@ async function submitDecision(decision) {
         return;
     }
 
-    if (!key) {
-        setText(
-            "approval-result",
-            "Enter your approval key."
-        );
-
-        return;
-    }
 
     if (!reason) {
         setText(
@@ -1378,8 +1341,7 @@ async function submitDecision(decision) {
                 method: "POST",
 
                 headers: {
-                    "Content-Type": "application/json",
-                    "X-Approval-Key": key
+                    "Content-Type": "application/json"
                 },
 
                 body: JSON.stringify({
@@ -1416,7 +1378,7 @@ async function submitDecision(decision) {
             );
         }
 
-        await loadAuditHistory(key);
+        await loadAuditHistory();
 
     } catch (error) {
         currentApprovalDraft = null;
@@ -1431,7 +1393,6 @@ async function submitDecision(decision) {
     } finally {
         decisionInProgress = false;
 
-        $("approval-key").value = "";
 
         updateApprovalControls();
 
@@ -1476,7 +1437,6 @@ $("audit-button").addEventListener(
             await loadAuditHistory();
 
         } finally {
-            $("approval-key").value = "";
 
             updateApprovalControls();
         }
