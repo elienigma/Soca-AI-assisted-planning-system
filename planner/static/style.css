@@ -1,0 +1,937 @@
+
+:root {
+    --bg: #0b1120;
+    --panel: #131d30;
+    --border: #29374c;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #22d3ee;
+    --green: #34d399;
+    --red: #f87171;
+    --amber: #fbbf24;
+}
+
+/* ==========================================
+   GLOBAL STYLING
+   ========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   HEADER AND NAVIGATION
+   ========================================== */
+
+header {
+    padding: 22px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #101a2b;
+    border-bottom: 1px solid var(--border);
+}
+
+h1 {
+    margin: 0;
+    color: var(--accent);
+    letter-spacing: 4px;
+}
+
+header p {
+    margin: 0;
+    color: var(--muted);
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 15px 5%;
+    background: #101a2b;
+    border-bottom: 1px solid var(--border);
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+/* ==========================================
+   DASHBOARD LAYOUT
+   ========================================== */
+
+main {
+    max-width: 1500px;
+    margin: auto;
+    padding: 24px;
+}
+
+section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 22px;
+    padding: 22px;
+    scroll-margin-top: 90px;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 21px;
+}
+
+h3 {
+    font-size: 16px;
+    margin-top: 25px;
+}
+
+h4 {
+    font-size: 15px;
+}
+
+/* ==========================================
+   FACTORY METRICS AND MACHINE STATUS
+   ========================================== */
+
+.metrics,
+.machine-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+}
+
+article,
+.machine {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+}
+
+article label {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+article strong {
+    display: block;
+    margin-top: 10px;
+    font-size: 26px;
+    color: var(--accent);
+}
+
+.machine strong {
+    display: block;
+    font-size: 22px;
+}
+
+.up {
+    color: var(--green);
+}
+
+.down,
+.danger {
+    color: var(--red);
+}
+
+.degraded,
+.warning {
+    color: var(--amber);
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ==========================================
+   PRODUCTION AND MATERIAL TABLES
+   ========================================== */
+
+.table-wrap {
+    overflow: auto;
+    max-height: 450px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th,
+td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    position: sticky;
+    top: 0;
+    background: #1b2940;
+    color: var(--accent);
+}
+
+tr:hover td {
+    background: #1a263b;
+}
+
+/* ==========================================
+   BUTTONS AND INPUT CONTROLS
+   ========================================== */
+
+button {
+    background: #0891b2;
+    color: white;
+    border: 0;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+    background: #0e7490;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+textarea {
+    width: 100%;
+    min-height: 110px;
+    padding: 15px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    margin-bottom: 12px;
+    resize: vertical;
+}
+
+textarea::placeholder {
+    color: var(--muted);
+}
+
+textarea:focus,
+input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+button:focus-visible,
+nav a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--bg);
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 13px;
+}
+
+/* ==========================================
+   AI OPERATIONS ASSISTANT
+   ========================================== */
+
+#ai-provider {
+    padding: 12px 15px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+#ai-result {
+    min-height: 70px;
+    max-height: 450px;
+    overflow: auto;
+}
+
+#inbox {
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 12px 15px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+#inbox .log-entry:last-child {
+    border-bottom: none;
+}
+
+/* ==========================================
+   AUTOMATIC AI INBOX INTERPRETATION
+   ========================================== */
+
+#ai-inbox-status {
+    padding: 12px 15px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+#ai-inbox-records {
+    max-height: 600px;
+    overflow-y: auto;
+    padding: 4px;
+}
+
+.ai-inbox-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 14px;
+    min-width: 0;
+}
+
+.ai-inbox-card:last-child {
+    margin-bottom: 0;
+}
+
+.ai-inbox-card h4 {
+    color: var(--accent);
+    margin: 0 0 10px;
+    overflow-wrap: anywhere;
+}
+
+.ai-inbox-card p {
+    margin: 8px 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.ai-inbox-card p.muted {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.ai-inbox-card p.warning {
+    color: var(--amber);
+    padding: 10px 12px;
+    background: rgba(251, 191, 36, 0.06);
+    border-left: 3px solid var(--amber);
+    border-radius: 4px;
+}
+
+.ai-inbox-card p.danger {
+    color: var(--red);
+    padding: 10px 12px;
+    background: rgba(248, 113, 113, 0.06);
+    border-left: 3px solid var(--red);
+    border-radius: 4px;
+}
+
+.ai-inbox-card pre {
+    margin-bottom: 0;
+    max-height: 350px;
+    overflow: auto;
+    background: #101a2b;
+}
+
+/* ==========================================
+   REAL-TIME REPLANNING
+   ========================================== */
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.log-entry {
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+#draft-status {
+    overflow-wrap: anywhere;
+}
+
+#realtime-status {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+#warnings {
+    min-height: 55px;
+    max-height: 300px;
+    overflow: auto;
+}
+
+#history {
+    max-height: 450px;
+    overflow-y: auto;
+    padding: 12px 15px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+#history .log-entry:last-child {
+    border-bottom: none;
+}
+
+/* ==========================================
+   PRODUCTION DECISION EXPLANATIONS
+   ========================================== */
+
+#explanation-status {
+    padding: 12px 15px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.explanation-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+    margin-top: 15px;
+}
+
+.explanation-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 18px;
+    min-width: 0;
+}
+
+.explanation-card h4 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    color: var(--accent);
+}
+
+/* Operational risks */
+
+.risk-card {
+    border-left-color: var(--amber);
+}
+
+.risk-card h4 {
+    color: var(--amber);
+}
+
+/* Recommended human actions */
+
+.recommendation-card {
+    border-left-color: var(--green);
+}
+
+.recommendation-card h4 {
+    color: var(--green);
+}
+
+/* Individual explanation items */
+
+.explanation-item {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.explanation-item:first-child {
+    padding-top: 0;
+}
+
+.explanation-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+#decision-explanations,
+#decision-risks,
+#decision-recommendations {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   HISTORICAL FORECASTING
+   ========================================== */
+
+.bar-track {
+    height: 12px;
+    background: var(--bg);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: var(--accent);
+}
+
+.forecast-row {
+    margin-bottom: 12px;
+}
+
+.forecast-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+}
+
+/* ==========================================
+   HUMAN APPROVAL CENTRE
+   ========================================== */
+
+#approval label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+#approval-key {
+    width: 100%;
+    padding: 14px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+#approval-key::placeholder,
+#decision-reason::placeholder {
+    color: var(--muted);
+}
+
+#decision-reason {
+    min-height: 100px;
+}
+
+.approval-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+/* Approval button */
+
+.approve-button {
+    background: #166534;
+}
+
+.approve-button:hover:not(:disabled) {
+    background: #15803d;
+}
+
+.approve-button:disabled {
+    background: #166534;
+}
+
+/* Rejection button */
+
+.reject-button {
+    background: #991b1b;
+}
+
+.reject-button:hover:not(:disabled) {
+    background: #b91c1c;
+}
+
+.reject-button:disabled {
+    background: #991b1b;
+}
+
+/* Current production draft */
+
+#approval-draft {
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--amber);
+    overflow-wrap: anywhere;
+}
+
+/* Persistent audit history */
+
+#audit-history {
+    max-height: 400px;
+    overflow: auto;
+    padding: 15px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+#audit-history .log-entry:last-child {
+    border-bottom: none;
+}
+
+/* Approval response */
+
+#approval-result {
+    min-height: 60px;
+    max-height: 400px;
+    overflow: auto;
+}
+
+/* ==========================================
+   CUSTOM SCROLLBARS
+   ========================================== */
+
+.table-wrap,
+#inbox,
+#ai-inbox-records,
+#history,
+#audit-history,
+pre {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) var(--bg);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+}
+
+/* ==========================================
+   ERROR DISPLAY AND FOOTER
+   ========================================== */
+
+#error {
+    color: var(--red);
+    overflow-wrap: anywhere;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 25px;
+    font-size: 13px;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 900px) {
+
+    .explanation-grid {
+        grid-template-columns:
+            repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .metrics,
+    .machine-grid {
+        grid-template-columns:
+            repeat(auto-fit, minmax(150px, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+
+    main {
+        padding: 10px;
+    }
+
+    section {
+        padding: 15px;
+        scroll-margin-top: 150px;
+    }
+
+    header {
+        padding: 15px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    nav {
+        gap: 12px;
+        padding: 12px 15px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    article strong {
+        font-size: 22px;
+    }
+
+    .explanation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .explanation-card {
+        padding: 14px;
+    }
+
+    .ai-inbox-card {
+        padding: 14px;
+    }
+
+    .ai-inbox-card p {
+        font-size: 13px;
+    }
+
+    .toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .toolbar button {
+        width: 100%;
+    }
+
+    .approval-actions {
+        flex-direction: column;
+    }
+
+    .approval-actions button {
+        width: 100%;
+    }
+
+    #approval-key {
+        font-size: 16px;
+    }
+
+    #decision-reason {
+        font-size: 16px;
+    }
+
+    #message {
+        font-size: 16px;
+    }
+
+    #interpret-button {
+        width: 100%;
+    }
+
+    #ai-inbox-records {
+        max-height: 500px;
+    }
+}
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    button,
+    nav a {
+        transition: none;
+    }
+}
+
+/* ==========================================
+   FUTURE MACHINE CAPACITY PROJECTIONS
+   ========================================== */
+
+#capacity-status {
+    padding: 12px 15px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+/* Capacity projection table */
+
+#capacity-table {
+    min-width: 750px;
+}
+
+#capacity-table th,
+#capacity-table td {
+    text-align: center;
+    white-space: nowrap;
+}
+
+#capacity-table th:first-child,
+#capacity-table td:first-child {
+    text-align: left;
+}
+
+/* Available machine capacity */
+
+.capacity-up {
+    background: rgba(52, 211, 153, 0.12);
+    color: var(--green);
+}
+
+/* Unavailable machine capacity */
+
+.capacity-down {
+    background: rgba(248, 113, 113, 0.12);
+    color: var(--red);
+}
+
+/* Estimated machine recovery */
+
+.capacity-recovery {
+    background: rgba(34, 211, 238, 0.12);
+    color: var(--accent);
+}
+
+/* Degraded machine capacity */
+
+.capacity-degraded {
+    background: rgba(251, 191, 36, 0.12);
+    color: var(--amber);
+}
+
+/* Unknown machine capacity */
+
+.capacity-unknown {
+    background: rgba(148, 163, 184, 0.12);
+    color: var(--muted);
+}
+
+#capacity-table td[class] {
+    font-weight: bold;
+}
+
+/* Preserve capacity colours during row hover */
+
+#capacity-table tr:hover td.capacity-up {
+    background: rgba(52, 211, 153, 0.20);
+}
+
+#capacity-table tr:hover td.capacity-down {
+    background: rgba(248, 113, 113, 0.20);
+}
+
+#capacity-table tr:hover td.capacity-recovery {
+    background: rgba(34, 211, 238, 0.20);
+}
+
+#capacity-table tr:hover td.capacity-degraded {
+    background: rgba(251, 191, 36, 0.20);
+}
+
+#capacity-table tr:hover td.capacity-unknown {
+    background: rgba(148, 163, 184, 0.20);
+}
+
+/* Capacity status legend */
+
+.capacity-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.capacity-legend span {
+    padding: 7px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+/* Projection assumptions */
+
+#capacity-assumptions {
+    padding: 15px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+#capacity-assumptions .log-entry:last-child {
+    border-bottom: none;
+}
+
+/* Capacity loss and overtime cost indicators */
+
+#capacity-loss {
+    color: var(--amber);
+}
+
+#overtime-cost {
+    color: var(--amber);
+}
+
+/* Capacity projection responsive design */
+
+@media (max-width: 600px) {
+
+    .capacity-legend {
+        gap: 6px;
+    }
+
+    .capacity-legend span {
+        font-size: 11px;
+        padding: 6px 8px;
+    }
+}

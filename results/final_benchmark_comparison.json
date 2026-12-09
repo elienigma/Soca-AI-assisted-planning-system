@@ -1,0 +1,187 @@
+{
+  "evaluation": "final_baseline_comparison",
+  "scenarios": [
+    {
+      "scenario": "practice1",
+      "baseline_cost": 60669.2,
+      "final_cost": 57129.59,
+      "cost_savings": 3539.61,
+      "cost_reduction_pct": 5.83,
+      "baseline_cost_breakdown": {
+        "expedite": 0.0,
+        "holding": 1619.2,
+        "late_penalty": 59050.0,
+        "obsolete": 0,
+        "overtime": 0.0,
+        "waste": 0.0
+      },
+      "final_cost_breakdown": {
+        "expedite": 0.0,
+        "holding": 1710.59,
+        "late_penalty": 52350.0,
+        "obsolete": 0,
+        "overtime": 3069.0,
+        "waste": 0.0
+      },
+      "metrics": {
+        "on_time": {
+          "baseline": 21,
+          "final": 26,
+          "change": 5
+        },
+        "on_time_pct": {
+          "baseline": 32.8,
+          "final": 40.6,
+          "change": 7.8
+        },
+        "orders_done": {
+          "baseline": 41,
+          "final": 45,
+          "change": 4
+        },
+        "orders_total": {
+          "baseline": 64,
+          "final": 64,
+          "change": 0
+        },
+        "open_orders": {
+          "baseline": 23,
+          "final": 19,
+          "change": -4
+        },
+        "late_days": {
+          "baseline": 81,
+          "final": 66,
+          "change": -15
+        },
+        "shortage_events": {
+          "baseline": 18,
+          "final": 25,
+          "change": 7
+        },
+        "shortage_units": {
+          "baseline": 2711,
+          "final": 3028,
+          "change": 317
+        }
+      },
+      "average_planning_seconds": 0.0181,
+      "maximum_planning_seconds": 0.0388
+    },
+    {
+      "scenario": "practice2",
+      "baseline_cost": 63309.82,
+      "final_cost": 54764.9,
+      "cost_savings": 8544.92,
+      "cost_reduction_pct": 13.5,
+      "baseline_cost_breakdown": {
+        "expedite": 0.0,
+        "holding": 1059.82,
+        "late_penalty": 62250.0,
+        "obsolete": 0,
+        "overtime": 0.0,
+        "waste": 0.0
+      },
+      "final_cost_breakdown": {
+        "expedite": 0.0,
+        "holding": 1088.9,
+        "late_penalty": 53250.0,
+        "obsolete": 0,
+        "overtime": 426.0,
+        "waste": 0.0
+      },
+      "metrics": {
+        "on_time": {
+          "baseline": 38,
+          "final": 41,
+          "change": 3
+        },
+        "on_time_pct": {
+          "baseline": 61.3,
+          "final": 66.1,
+          "change": 4.8
+        },
+        "orders_done": {
+          "baseline": 48,
+          "final": 50,
+          "change": 2
+        },
+        "orders_total": {
+          "baseline": 62,
+          "final": 62,
+          "change": 0
+        },
+        "open_orders": {
+          "baseline": 14,
+          "final": 12,
+          "change": -2
+        },
+        "late_days": {
+          "baseline": 37,
+          "final": 34,
+          "change": -3
+        },
+        "shortage_events": {
+          "baseline": 2,
+          "final": 4,
+          "change": 2
+        },
+        "shortage_units": {
+          "baseline": 153,
+          "final": 337,
+          "change": 184
+        }
+      },
+      "average_planning_seconds": 0.0194,
+      "maximum_planning_seconds": 0.0455
+    }
+  ],
+  "combined": {
+    "baseline_cost": 123979.02,
+    "final_cost": 111894.49,
+    "cost_savings": 12084.53,
+    "cost_reduction_pct": 9.75,
+    "metrics": {
+      "on_time": {
+        "baseline": 59,
+        "final": 67,
+        "change": 8
+      },
+      "orders_done": {
+        "baseline": 89,
+        "final": 95,
+        "change": 6
+      },
+      "orders_total": {
+        "baseline": 126,
+        "final": 126,
+        "change": 0
+      },
+      "open_orders": {
+        "baseline": 37,
+        "final": 31,
+        "change": -6
+      },
+      "late_days": {
+        "baseline": 118,
+        "final": 100,
+        "change": -18
+      },
+      "shortage_events": {
+        "baseline": 20,
+        "final": 29,
+        "change": 9
+      },
+      "shortage_units": {
+        "baseline": 2864,
+        "final": 3365,
+        "change": 501
+      },
+      "on_time_pct": {
+        "baseline": 46.83,
+        "final": 53.17,
+        "change_percentage_points": 6.34
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+services:
+
+  factory:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    ports:
+      - "127.0.0.1:8090:8090"
+
+    environment:
+      SCENARIO: /srv/scenarios/practice1.json
+      ALLOW_RESET: "1"
+      MODE: "manual"
+      DAY_SECONDS: "1800"
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/clock', timeout=5)"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+    restart: unless-stopped
+
+  planner:
+    build:
+      context: .
+      dockerfile: Dockerfile.planner
+
+    ports:
+      - "127.0.0.1:8100:8100"
+
+    env_file:
+      - .env
+
+    environment:
+      FACTORY_URL: http://factory:8090
+      PLANNER_AUDIT_PATH: /srv/results/audit.jsonl
+
+    volumes:
+      - ./results:/srv/results
+
+    depends_on:
+      factory:
+        condition: service_healthy
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8100/api/health', timeout=5)"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+    restart: unless-stopped

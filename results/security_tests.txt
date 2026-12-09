@@ -1,0 +1,27 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\suhaimi\Documents\anaconda\envs\kenari\python.exe
+cachedir: .pytest_cache
+rootdir: E:\Capstone3\factory-sim\factory-sim
+plugins: anyio-4.16.0
+collecting ... collected 17 items
+
+tests/test_security.py::test_missing_approval_key PASSED                 [  5%]
+tests/test_security.py::test_invalid_approval_key PASSED                 [ 11%]
+tests/test_security.py::test_authorized_audit_access PASSED              [ 17%]
+tests/test_security.py::test_stale_draft_rejected PASSED                 [ 23%]
+tests/test_security.py::test_tampered_fingerprint_rejected PASSED        [ 29%]
+tests/test_security.py::test_invalid_decision_payload[decision-execute] PASSED [ 35%]
+tests/test_security.py::test_invalid_decision_payload[draft_id--1] PASSED [ 41%]
+tests/test_security.py::test_invalid_decision_payload[state_fingerprint-invalid] PASSED [ 47%]
+tests/test_security.py::test_invalid_decision_payload[reason-value3] PASSED [ 52%]
+tests/test_security.py::test_unauthorized_request_does_not_modify_factory PASSED [ 58%]
+tests/test_security.py::test_preview_does_not_modify_factory PASSED      [ 64%]
+tests/test_security.py::test_credentials_not_exposed[/api/ai/status] PASSED [ 70%]
+tests/test_security.py::test_credentials_not_exposed[/api/health] PASSED [ 76%]
+tests/test_security.py::test_credentials_not_exposed[/api/realtime/status] PASSED [ 82%]
+tests/test_security.py::test_credentials_not_exposed[/dashboard] PASSED  [ 88%]
+tests/test_security.py::test_credentials_not_exposed[/static/app.js] PASSED [ 94%]
+tests/test_security.py::test_automatic_execution_disabled PASSED         [100%]
+
+- generated xml file: E:\Capstone3\factory-sim\factory-sim\results\security_tests.xml -
+============================= 17 passed in 0.81s ==============================

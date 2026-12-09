@@ -1,0 +1,54 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\suhaimi\Documents\anaconda\envs\kenari\python.exe
+cachedir: .pytest_cache
+rootdir: E:\Capstone3\factory-sim\factory-sim
+plugins: anyio-4.16.0
+collecting ... collected 44 items
+
+tests/test_integration.py::test_factory_clock PASSED                     [  2%]
+tests/test_integration.py::test_planner_health PASSED                    [  4%]
+tests/test_integration.py::test_master_data PASSED                       [  6%]
+tests/test_integration.py::test_factory_briefing PASSED                  [  9%]
+tests/test_integration.py::test_factory_report PASSED                    [ 11%]
+tests/test_integration.py::test_material_requirements PASSED             [ 13%]
+tests/test_integration.py::test_order_queue PASSED                       [ 15%]
+tests/test_integration.py::test_historical_forecast PASSED               [ 18%]
+tests/test_integration.py::test_plan_preview PASSED                      [ 20%]
+tests/test_integration.py::test_realtime_connection PASSED               [ 22%]
+tests/test_integration.py::test_latest_production_draft PASSED           [ 25%]
+tests/test_integration.py::test_replanning_latency PASSED                [ 27%]
+tests/test_integration.py::test_draft_fingerprint PASSED                 [ 29%]
+tests/test_integration.py::test_replanning_history PASSED                [ 31%]
+tests/test_integration.py::test_ai_configuration PASSED                  [ 34%]
+tests/test_integration.py::test_ai_inbox_worker PASSED                   [ 36%]
+tests/test_integration.py::test_ai_inbox_records PASSED                  [ 38%]
+tests/test_integration.py::test_decision_explanation PASSED              [ 40%]
+tests/test_integration.py::test_machine_capacity_endpoint PASSED         [ 43%]
+tests/test_integration.py::test_audit_requires_authentication PASSED     [ 45%]
+tests/test_integration.py::test_audit_rejects_invalid_key PASSED         [ 47%]
+tests/test_integration.py::test_approval_rejects_unauthorised_request PASSED [ 50%]
+tests/test_integration.py::test_empty_ai_message_rejected PASSED         [ 52%]
+tests/test_integration.py::test_oversized_ai_message_rejected PASSED     [ 54%]
+tests/test_integration.py::test_dashboard_available PASSED               [ 56%]
+tests/test_integration.py::test_dashboard_static_files[style.css] PASSED [ 59%]
+tests/test_integration.py::test_dashboard_static_files[app.js] PASSED    [ 61%]
+tests/test_security.py::test_missing_approval_key PASSED                 [ 63%]
+tests/test_security.py::test_invalid_approval_key PASSED                 [ 65%]
+tests/test_security.py::test_authorized_audit_access PASSED              [ 68%]
+tests/test_security.py::test_stale_draft_rejected PASSED                 [ 70%]
+tests/test_security.py::test_tampered_fingerprint_rejected PASSED        [ 72%]
+tests/test_security.py::test_invalid_decision_payload[decision-execute] PASSED [ 75%]
+tests/test_security.py::test_invalid_decision_payload[draft_id--1] PASSED [ 77%]
+tests/test_security.py::test_invalid_decision_payload[state_fingerprint-invalid] PASSED [ 79%]
+tests/test_security.py::test_invalid_decision_payload[reason-value3] PASSED [ 81%]
+tests/test_security.py::test_unauthorized_request_does_not_modify_factory PASSED [ 84%]
+tests/test_security.py::test_preview_does_not_modify_factory PASSED      [ 86%]
+tests/test_security.py::test_credentials_not_exposed[/api/ai/status] PASSED [ 88%]
+tests/test_security.py::test_credentials_not_exposed[/api/health] PASSED [ 90%]
+tests/test_security.py::test_credentials_not_exposed[/api/realtime/status] PASSED [ 93%]
+tests/test_security.py::test_credentials_not_exposed[/dashboard] PASSED  [ 95%]
+tests/test_security.py::test_credentials_not_exposed[/static/app.js] PASSED [ 97%]
+tests/test_security.py::test_automatic_execution_disabled PASSED         [100%]
+
+- generated xml file: E:\Capstone3\factory-sim\factory-sim\results\all_tests.xml -
+============================= 44 passed in 0.82s ==============================

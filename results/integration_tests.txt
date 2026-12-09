@@ -1,0 +1,37 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\suhaimi\Documents\anaconda\envs\kenari\python.exe
+cachedir: .pytest_cache
+rootdir: E:\Capstone3\factory-sim\factory-sim
+plugins: anyio-4.16.0
+collecting ... collected 27 items
+
+tests/test_integration.py::test_factory_clock PASSED                     [  3%]
+tests/test_integration.py::test_planner_health PASSED                    [  7%]
+tests/test_integration.py::test_master_data PASSED                       [ 11%]
+tests/test_integration.py::test_factory_briefing PASSED                  [ 14%]
+tests/test_integration.py::test_factory_report PASSED                    [ 18%]
+tests/test_integration.py::test_material_requirements PASSED             [ 22%]
+tests/test_integration.py::test_order_queue PASSED                       [ 25%]
+tests/test_integration.py::test_historical_forecast PASSED               [ 29%]
+tests/test_integration.py::test_plan_preview PASSED                      [ 33%]
+tests/test_integration.py::test_realtime_connection PASSED               [ 37%]
+tests/test_integration.py::test_latest_production_draft PASSED           [ 40%]
+tests/test_integration.py::test_replanning_latency PASSED                [ 44%]
+tests/test_integration.py::test_draft_fingerprint PASSED                 [ 48%]
+tests/test_integration.py::test_replanning_history PASSED                [ 51%]
+tests/test_integration.py::test_ai_configuration PASSED                  [ 55%]
+tests/test_integration.py::test_ai_inbox_worker PASSED                   [ 59%]
+tests/test_integration.py::test_ai_inbox_records PASSED                  [ 62%]
+tests/test_integration.py::test_decision_explanation PASSED              [ 66%]
+tests/test_integration.py::test_machine_capacity_endpoint PASSED         [ 70%]
+tests/test_integration.py::test_audit_requires_authentication PASSED     [ 74%]
+tests/test_integration.py::test_audit_rejects_invalid_key PASSED         [ 77%]
+tests/test_integration.py::test_approval_rejects_unauthorised_request PASSED [ 81%]
+tests/test_integration.py::test_empty_ai_message_rejected PASSED         [ 85%]
+tests/test_integration.py::test_oversized_ai_message_rejected PASSED     [ 88%]
+tests/test_integration.py::test_dashboard_available PASSED               [ 92%]
+tests/test_integration.py::test_dashboard_static_files[style.css] PASSED [ 96%]
+tests/test_integration.py::test_dashboard_static_files[app.js] PASSED    [100%]
+
+- generated xml file: E:\Capstone3\factory-sim\factory-sim\results\integration_tests.xml -
+============================= 27 passed in 0.86s ==============================

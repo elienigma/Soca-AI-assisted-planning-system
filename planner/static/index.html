@@ -1,0 +1,676 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Soca AI Production Planner</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<!-- ==========================================
+     HEADER
+     ========================================== -->
+
+<header>
+    <div>
+        <h1>SOCA AI</h1>
+        <p>Production Intelligence System</p>
+    </div>
+
+    <span id="connection">Connecting...</span>
+</header>
+
+
+<!-- ==========================================
+     NAVIGATION
+     ========================================== -->
+
+<nav>
+    <a href="#overview">Overview</a>
+    <a href="#machines">Machines</a>
+    <a href="#production">Production</a>
+    <a href="#materials">Materials</a>
+    <a href="#forecast">Forecast</a>
+    <a href="#assistant">AI Agent</a>
+    <a href="#replanning">Replanning</a>
+    <a href="#approval">Approval</a>
+</nav>
+
+
+<main>
+
+    <!-- ======================================
+         FACTORY OVERVIEW
+         ====================================== -->
+
+    <section id="overview">
+
+        <h2>Factory Overview</h2>
+
+        <div class="metrics">
+
+            <article>
+                <label>Simulation Day</label>
+                <strong id="day">--</strong>
+            </article>
+
+            <article>
+                <label>Production Runs</label>
+                <strong id="runs">--</strong>
+            </article>
+
+            <article>
+                <label>Scheduled Operation Units</label>
+                <strong id="units">--</strong>
+            </article>
+
+            <article>
+                <label>Replanning Latency</label>
+                <strong id="latency">--</strong>
+            </article>
+
+            <article>
+                <label>Total Factory Cost</label>
+                <strong id="cost">--</strong>
+            </article>
+
+            <article>
+                <label>On-Time Delivery</label>
+                <strong id="ontime">--</strong>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         MACHINE AVAILABILITY
+         ====================================== -->
+
+         <section id="machines">
+
+            <h2>Machine Availability</h2>
+        
+            <div id="machine-grid" class="machine-grid"></div>
+        
+            <!-- FUTURE MACHINE CAPACITY -->
+        
+            <h3>Seven-Day Machine Capacity Projection</h3>
+        
+            <p class="muted">
+                Estimated machine recovery and future production
+                capacity based on current factory conditions
+                and interpreted maintenance reports.
+            </p>
+        
+            <p id="capacity-status" class="muted">
+                Loading machine capacity projections...
+            </p>
+        
+            <div class="metrics">
+        
+                <article>
+                    <label>Normal Factory Capacity</label>
+                    <strong id="normal-capacity">--</strong>
+                </article>
+        
+                <article>
+                    <label>Current Regular Capacity</label>
+                    <strong id="current-capacity">--</strong>
+                </article>
+        
+                <article>
+                    <label>Estimated Capacity Loss</label>
+                    <strong id="capacity-loss">--</strong>
+                </article>
+        
+                <article>
+                    <label>Potential Overtime Today</label>
+                    <strong id="potential-overtime">--</strong>
+                </article>
+        
+                <article>
+                    <label>Maximum Overtime Cost</label>
+                    <strong id="overtime-cost">--</strong>
+                </article>
+        
+            </div>
+        
+            <h3>Machine Recovery Estimates</h3>
+        
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Station</th>
+                            <th>Machine</th>
+                            <th>Current Status</th>
+                            <th>Normal Capacity</th>
+                            <th>Estimated Return</th>
+                            <th>Maintenance Reference</th>
+                        </tr>
+                    </thead>
+        
+                    <tbody id="recovery-body"></tbody>
+                </table>
+            </div>
+        
+            <h3>Projected Daily Capacity (Minutes)</h3>
+        
+            <div class="table-wrap">
+                <table id="capacity-table">
+                    <thead id="capacity-head"></thead>
+                    <tbody id="capacity-body"></tbody>
+                </table>
+            </div>
+        
+            <div class="capacity-legend">
+        
+                <span class="capacity-up">
+                    Available
+                </span>
+        
+                <span class="capacity-down">
+                    Unavailable
+                </span>
+        
+                <span class="capacity-recovery">
+                    Estimated Recovery
+                </span>
+        
+                <span class="capacity-degraded">
+                    Degraded
+                </span>
+        
+                <span class="capacity-unknown">
+                    Unknown
+                </span>
+        
+            </div>
+        
+            <h3>Potential Overtime by Station</h3>
+        
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Station</th>
+                            <th>Regular Capacity Today</th>
+                            <th>Potential Overtime</th>
+                            <th>Maximum Overtime Cost</th>
+                        </tr>
+                    </thead>
+        
+                    <tbody id="overtime-body"></tbody>
+                </table>
+            </div>
+        
+            <h3>Projection Assumptions</h3>
+        
+            <div id="capacity-assumptions"></div>
+        
+            <p class="warning">
+                Advisory projection only. Estimated recovery dates
+                require maintenance confirmation. Overtime requires
+                human approval.
+            </p>
+        
+        </section>
+
+
+    <!-- ======================================
+         PRODUCTION SCHEDULE
+         ====================================== -->
+
+    <section id="production">
+
+        <h2>Production Schedule</h2>
+
+        <div class="table-wrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Station</th>
+                        <th>Quantity</th>
+                    </tr>
+                </thead>
+
+                <tbody id="production-body"></tbody>
+            </table>
+
+        </div>
+
+        <h3>Open Order Queue</h3>
+
+        <div class="table-wrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Due Day</th>
+                        <th>Penalty / Day</th>
+                        <th>WIP</th>
+                    </tr>
+                </thead>
+
+                <tbody id="orders-body"></tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         MATERIAL REQUIREMENTS
+         ====================================== -->
+
+    <section id="materials">
+
+        <h2>Material Requirements</h2>
+
+        <p class="muted">
+            Forecast-based requirements are advisory.
+            Actual draft purchases are listed separately.
+        </p>
+
+        <div class="table-wrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Material</th>
+                        <th>Required</th>
+                        <th>Stock</th>
+                        <th>On Order</th>
+                        <th>Incoming 7 Days</th>
+                        <th>Shortage</th>
+                    </tr>
+                </thead>
+
+                <tbody id="materials-body"></tbody>
+            </table>
+
+        </div>
+
+        <h3>Draft Purchase Requests</h3>
+
+        <div class="table-wrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Material</th>
+                        <th>Supplier</th>
+                        <th>Quantity</th>
+                        <th>Expedite</th>
+                    </tr>
+                </thead>
+
+                <tbody id="purchases-body"></tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         HISTORICAL FORECASTING
+         ====================================== -->
+
+    <section id="forecast">
+
+        <h2>Historical Forecasting</h2>
+
+        <h3>Supplier Reliability</h3>
+
+        <div class="table-wrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Supplier</th>
+                        <th>Samples</th>
+                        <th>On-Time Rate</th>
+                        <th>Average Delay</th>
+                    </tr>
+                </thead>
+
+                <tbody id="suppliers-body"></tbody>
+            </table>
+
+        </div>
+
+        <h3>Forecast Daily Material Demand</h3>
+
+        <div id="forecast-chart"></div>
+
+    </section>
+
+
+    <!-- ======================================
+         AI OPERATIONS ASSISTANT
+         ====================================== -->
+
+    <section id="assistant">
+
+        <h2>AI Operations Assistant</h2>
+
+        <p id="ai-provider" class="muted"></p>
+
+        <h3>Manual Message Interpretation</h3>
+
+        <p class="muted">
+            Interpret operational reports in English or
+            Malay. AI interpretations do not automatically
+            modify factory operations.
+        </p>
+
+        <textarea
+            id="message"
+            maxlength="4000"
+            aria-label="Operational report"
+            placeholder="Enter an operational report in English or Malay..."
+        ></textarea>
+
+        <button
+            type="button"
+            id="interpret-button"
+        >
+            Interpret Message
+        </button>
+
+        <pre id="ai-result">Awaiting operational message.</pre>
+
+
+        <!-- FACTORY MESSAGE INBOX -->
+
+        <h3>Factory Message Inbox</h3>
+
+        <div id="inbox"></div>
+
+
+        <!-- AUTOMATIC AI INTERPRETATION -->
+
+        <h3>Automatic AI Interpretation</h3>
+
+        <p class="muted">
+            Incoming factory messages are automatically
+            interpreted by an independent AI worker.
+
+            Production replanning operates separately
+            from AI interpretation.
+        </p>
+
+        <p
+            id="ai-inbox-status"
+            class="muted"
+        >
+            Connecting to AI inbox worker...
+        </p>
+
+        <div id="ai-inbox-records">
+            Waiting for operational messages...
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         REAL-TIME REPLANNING
+         ====================================== -->
+
+    <section id="replanning">
+
+        <h2>Real-Time Replanning</h2>
+
+        <div class="toolbar">
+
+            <span id="realtime-status">
+                Connecting...
+            </span>
+
+            <button
+                type="button"
+                id="replan-button"
+            >
+                Generate Revised Plan
+            </button>
+
+        </div>
+
+        <p id="draft-status"></p>
+
+
+        <!-- BEFORE AND AFTER COMPARISON -->
+
+        <h3>Production Plan Comparison</h3>
+
+        <div class="table-wrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Before</th>
+                        <th>After</th>
+                        <th>Change</th>
+                    </tr>
+                </thead>
+
+                <tbody id="comparison-body"></tbody>
+            </table>
+
+        </div>
+
+
+        <!-- VALIDATION WARNINGS -->
+
+        <h3>Validation Warnings</h3>
+
+        <pre id="warnings">--</pre>
+
+
+        <!-- PRODUCTION DECISION EXPLANATION -->
+
+        <h3>Production Decision Explanation</h3>
+
+        <p class="muted">
+            Explanations are generated from factory
+            conditions, production schedules and
+            simulator validation results.
+        </p>
+
+        <p
+            id="explanation-status"
+            class="muted"
+        >
+            Waiting for production draft...
+        </p>
+
+        <div class="explanation-grid">
+
+            <!-- PLANNING DECISIONS -->
+
+            <div class="explanation-card">
+
+                <h4>Planning Decisions</h4>
+
+                <div id="decision-explanations">
+                    Waiting for planning decisions...
+                </div>
+
+            </div>
+
+
+            <!-- OPERATIONAL RISKS -->
+
+            <div class="explanation-card risk-card">
+
+                <h4>Operational Risks</h4>
+
+                <div id="decision-risks">
+                    Waiting for risk assessment...
+                </div>
+
+            </div>
+
+
+            <!-- RECOMMENDED ACTIONS -->
+
+            <div class="explanation-card recommendation-card">
+
+                <h4>Recommended Actions</h4>
+
+                <div id="decision-recommendations">
+                    Waiting for recommendations...
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- REPLANNING HISTORY -->
+
+        <h3>Replanning History</h3>
+
+        <div id="history"></div>
+
+    </section>
+
+
+    <!-- ======================================
+         HUMAN APPROVAL CENTRE
+         ====================================== -->
+
+    <section id="approval">
+
+        <h2>Human Approval Centre</h2>
+
+        <p class="muted">
+            Review the production schedule, purchase
+            requests, operational risks and validation
+            results before authorising execution.
+        </p>
+
+        <p id="approval-draft">
+            Waiting for production draft...
+        </p>
+
+
+        <!-- APPROVAL AUTHENTICATION -->
+
+        <label for="approval-key">
+            Approval Key
+        </label>
+
+        <input
+            type="password"
+            id="approval-key"
+            placeholder="Enter authorised approval key"
+            autocomplete="off"
+        >
+
+
+        <!-- HUMAN DECISION REASON -->
+
+        <label for="decision-reason">
+            Decision Reason
+        </label>
+
+        <textarea
+            id="decision-reason"
+            maxlength="1000"
+            placeholder="Explain your approval or rejection..."
+        ></textarea>
+
+
+        <!-- APPROVAL ACTIONS -->
+
+        <div class="approval-actions">
+
+            <button
+                type="button"
+                id="approve-button"
+                class="approve-button"
+                disabled
+            >
+                Approve &amp; Commit
+            </button>
+
+            <button
+                type="button"
+                id="reject-button"
+                class="reject-button"
+                disabled
+            >
+                Reject Draft
+            </button>
+
+            <button
+                type="button"
+                id="audit-button"
+            >
+                View Audit History
+            </button>
+
+        </div>
+
+
+        <!-- APPROVAL RESULT -->
+
+        <pre id="approval-result">Awaiting human decision.</pre>
+
+
+        <!-- PERSISTENT AUDIT HISTORY -->
+
+        <h3>Persistent Audit History</h3>
+
+        <div id="audit-history">
+            Authorisation required.
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         SYSTEM ERROR DISPLAY
+         ====================================== -->
+
+    <p id="error" role="alert"></p>
+
+</main>
+
+
+<!-- ==========================================
+     FOOTER
+     ========================================== -->
+
+<footer>
+    Soca AI Production Planner |
+    Human-in-the-loop decision support
+</footer>
+
+
+<!-- ==========================================
+     JAVASCRIPT
+     ========================================== -->
+
+<script src="/static/app.js"></script>
+
+</body>
+</html>

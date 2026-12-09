@@ -1,0 +1,231 @@
+{
+  "cost": {
+    "expedite": 25500.0,
+    "holding": 1674.75,
+    "late_penalty": 41600.0,
+    "obsolete": 0,
+    "overtime": 4407.0,
+    "waste": 0.0
+  },
+  "day": 26,
+  "kpi": {
+    "idle_minutes_lost": 0,
+    "late_days": 71,
+    "on_time": 27,
+    "on_time_pct": 42.2,
+    "open_orders": 16,
+    "orders_done": 48,
+    "orders_total": 64,
+    "shortage_events": 26,
+    "shortage_units": 3992
+  },
+  "scenario": "practice1",
+  "total_cost": 73181.75,
+  "evaluation": {
+    "planner_version": "v3",
+    "average_planning_seconds": 2.0582,
+    "maximum_planning_seconds": 2.0796,
+    "daily_results": [
+      {
+        "day": 1,
+        "runs": 33,
+        "purchases": 31,
+        "warnings": [],
+        "planning_seconds": 2.0652,
+        "total_cost": 20.0
+      },
+      {
+        "day": 2,
+        "runs": 14,
+        "purchases": 13,
+        "warnings": [],
+        "planning_seconds": 2.0647,
+        "total_cost": 39.26
+      },
+      {
+        "day": 3,
+        "runs": 3,
+        "purchases": 5,
+        "warnings": [],
+        "planning_seconds": 2.0618,
+        "total_cost": 513.01
+      },
+      {
+        "day": 4,
+        "runs": 0,
+        "purchases": 4,
+        "warnings": [],
+        "planning_seconds": 2.0584,
+        "total_cost": 1061.07
+      },
+      {
+        "day": 5,
+        "runs": 34,
+        "purchases": 4,
+        "warnings": [],
+        "planning_seconds": 2.0595,
+        "total_cost": 1889.84
+      },
+      {
+        "day": 6,
+        "runs": 17,
+        "purchases": 11,
+        "warnings": [],
+        "planning_seconds": 2.058,
+        "total_cost": 3217.34
+      },
+      {
+        "day": 7,
+        "runs": 16,
+        "purchases": 16,
+        "warnings": [],
+        "planning_seconds": 2.0645,
+        "total_cost": 4456.68
+      },
+      {
+        "day": 8,
+        "runs": 13,
+        "purchases": 16,
+        "warnings": [],
+        "planning_seconds": 2.0636,
+        "total_cost": 12620.73
+      },
+      {
+        "day": 9,
+        "runs": 22,
+        "purchases": 17,
+        "warnings": [],
+        "planning_seconds": 2.0505,
+        "total_cost": 19356.38
+      },
+      {
+        "day": 10,
+        "runs": 15,
+        "purchases": 18,
+        "warnings": [],
+        "planning_seconds": 2.0548,
+        "total_cost": 27852.29
+      },
+      {
+        "day": 11,
+        "runs": 25,
+        "purchases": 10,
+        "warnings": [],
+        "planning_seconds": 2.0327,
+        "total_cost": 32646.91
+      },
+      {
+        "day": 12,
+        "runs": 29,
+        "purchases": 8,
+        "warnings": [],
+        "planning_seconds": 2.054,
+        "total_cost": 35628.81
+      },
+      {
+        "day": 13,
+        "runs": 36,
+        "purchases": 16,
+        "warnings": [],
+        "planning_seconds": 2.0632,
+        "total_cost": 37003.96
+      },
+      {
+        "day": 14,
+        "runs": 34,
+        "purchases": 13,
+        "warnings": [],
+        "planning_seconds": 2.0701,
+        "total_cost": 38295.73
+      },
+      {
+        "day": 15,
+        "runs": 21,
+        "purchases": 14,
+        "warnings": [],
+        "planning_seconds": 2.0446,
+        "total_cost": 39285.42
+      },
+      {
+        "day": 16,
+        "runs": 26,
+        "purchases": 13,
+        "warnings": [],
+        "planning_seconds": 2.0646,
+        "total_cost": 39840.06
+      },
+      {
+        "day": 17,
+        "runs": 28,
+        "purchases": 19,
+        "warnings": [],
+        "planning_seconds": 2.0564,
+        "total_cost": 49918.54
+      },
+      {
+        "day": 18,
+        "runs": 16,
+        "purchases": 8,
+        "warnings": [],
+        "planning_seconds": 2.0641,
+        "total_cost": 51325.44
+      },
+      {
+        "day": 19,
+        "runs": 20,
+        "purchases": 12,
+        "warnings": [],
+        "planning_seconds": 2.0421,
+        "total_cost": 54245.05
+      },
+      {
+        "day": 20,
+        "runs": 20,
+        "purchases": 18,
+        "warnings": [],
+        "planning_seconds": 2.0589,
+        "total_cost": 61053.13
+      },
+      {
+        "day": 21,
+        "runs": 33,
+        "purchases": 11,
+        "warnings": [],
+        "planning_seconds": 2.0596,
+        "total_cost": 62849.25
+      },
+      {
+        "day": 22,
+        "runs": 21,
+        "purchases": 0,
+        "warnings": [],
+        "planning_seconds": 2.0439,
+        "total_cost": 65250.52
+      },
+      {
+        "day": 23,
+        "runs": 36,
+        "purchases": 0,
+        "warnings": [],
+        "planning_seconds": 2.0689,
+        "total_cost": 67560.03
+      },
+      {
+        "day": 24,
+        "runs": 27,
+        "purchases": 0,
+        "warnings": [],
+        "planning_seconds": 2.0519,
+        "total_cost": 70370.38
+      },
+      {
+        "day": 25,
+        "runs": 27,
+        "purchases": 0,
+        "warnings": [],
+        "planning_seconds": 2.0796,
+        "total_cost": 73181.75
+      }
+    ]
+  }
+}
